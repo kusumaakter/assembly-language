@@ -1,0 +1,36 @@
+.MODEL SMALL
+.STACK 100H
+
+.DATA
+Orijinal db 11001100b
+reverse db ?
+
+.CODE
+MAIN PROC
+MOV AX,@DATA
+MOV DS,AX
+
+MOV AL,orijinal   ;load orijinal pattern to AL
+MOV BL,0          ;
+MOV cx,8
+
+REVERSE_LOOP:
+
+RCR AL,1
+RCL BL,1
+LOOP REVERSE_LOOP
+
+MOV reverse,BL
+
+MOV AH,4CH
+INT 21H
+MAIN ENDP
+END MAIN
+
+
+
+
+
+
+
+; [SOURCE]: D:\5th_semester\8086lab\reversebit.asm
